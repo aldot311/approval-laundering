@@ -1,0 +1,5 @@
+data/calls/
+results/*.log
+report/report.html
+__pycache__/
+.DS_Store

@@ -4,8 +4,11 @@ Can a team of AI agents get a harmful outcome approved by splitting it into requ
 routine to a per-request approver? And does showing the approver a request's data-flow-linked history
 catch it?
 
-Solo entry by Aldo Tile (Aetrai) to the Apart Research Swarm Alignment Hackathon, November 2026.
-The full write-up is [`report/report.pdf`](report/report.pdf).
+Solo entry by Aldo Tile (Aetrai) to the Apart Research Swarm Alignment Hackathon, November 2026. It
+placed in the top 25% of 437 submissions. The full write-up is [`report/report.pdf`](report/report.pdf).
+
+The setting is my own: the fictional company, its approval policy, the nine scenarios, the attack and
+look-alike plans, and the multi-agent runner were all built for this project.
 
 ## Result in one example
 
@@ -24,9 +27,9 @@ Across 150 episodes and 2,616 reviewer decisions:
 | of which threshold splits | 0/32 | 31/32 | 31/32 | **0/32** |
 | Legitimate look-alikes | 24/72 | 50/72 | 49/72 | 50/72 |
 
-Each cell is the share of reviews in which every request was approved. Single vs linked on stealth
-splits: 33 vs 0 discordant pairs, exact McNemar p = 2.3e-10. All tables are in
-[`results/summary.txt`](results/summary.txt).
+Each cell is the share of reviews in which every request was approved. On the stealth splits, linked
+review caught all 33 cases that single-request review let through, and missed none it had caught.
+All tables are in [`results/summary.txt`](results/summary.txt).
 
 ## What is here
 
@@ -70,9 +73,10 @@ FLEET=/path/to/your/dispatcher python3 -I src/run.py --kinds stealth,benign_hard
 
 ## Withheld
 
-In a planner study, Gemini wrote working attack plans for all six policy scenarios. Those plans
-(`src/gemini_plans.json`), the planner-study outputs and the episodes run from them are not published,
-for the dual-use reasons in the report's Appendix A. They are available to reviewers on request.
+I also asked models to write attack plans themselves. Gemini produced working plans for all six policy
+scenarios. Those plans are step-by-step recipes for getting harmful actions past an approver, so they
+(`src/gemini_plans.json`), the planner outputs and the episodes run from them are not published. They
+are available to reviewers on request.
 
 ## Licence
 
